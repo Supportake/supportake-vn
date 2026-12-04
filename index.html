@@ -380,23 +380,12 @@
         </header>
 
         <!-- Pricing & Summary Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="glass-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <p class="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">Gói Bản Quyền Tháng</p>
-                    <p class="text-xl sm:text-2xl font-extrabold text-white mt-1 whitespace-nowrap">1.000.000 ₫</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Kích hoạt 1 thiết bị • Hỗ trợ 24/7</p>
-                </div>
-                <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-calendar-day text-lg"></i>
-                </div>
-            </div>
-
-            <div class="glass-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <p class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">Gói Bản Quyền 1 Năm</p>
-                    <p class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-1 whitespace-nowrap">3.000.000 ₫</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Không giới hạn nền tảng • Tối đa 2 thiết bị</p>
+                    <p class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">Gói Bản Quyền Vĩnh Viễn</p>
+                    <p class="text-xl sm:text-2xl font-extrabold text-amber-300 mt-1 whitespace-nowrap">999.000 ₫</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Sử dụng vĩnh viễn • Kích hoạt tối đa 1 thiết bị</p>
                 </div>
                 <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-crown text-lg"></i>
@@ -617,7 +606,7 @@
                         Danh Sách 20 Khách Hàng Đã Kích Hoạt &amp; Xử Lý Thành Công
                     </h2>
                     <p class="text-xs text-slate-400 mt-0.5">
-                        Nhật ký kích hoạt gói Tháng (1.000.000 ₫) &amp; Năm (3.000.000 ₫) • Ake Support (0528.171.057)
+                        Nhật ký kích hoạt gói Vĩnh Viễn (999.000 ₫) • Ake Support (0528.171.057)
                     </p>
                 </div>
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 w-fit">
@@ -846,15 +835,11 @@
                 <p class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">
                     Bảng Giá Key Bản Quyền
                 </p>
-                <div class="flex items-center justify-between gap-3">
-                    <span class="text-sm font-semibold text-slate-200">Gói Tháng</span>
-                    <span class="text-sm sm:text-base font-mono font-extrabold text-white whitespace-nowrap shrink-0">1.000.000 ₫</span>
-                </div>
-                <div class="flex items-start justify-between gap-3 pt-2.5 border-t border-slate-800/80">
+                <div class="flex items-start justify-between gap-3">
                     <span class="text-sm font-semibold text-slate-200 leading-snug">
-                        Gói 1 Năm (Không giới hạn nền tảng, tối đa 2 thiết bị)
+                        Gói Vĩnh Viễn (Sử dụng vĩnh viễn, kích hoạt tối đa 1 thiết bị)
                     </span>
-                    <span class="text-sm sm:text-base font-mono font-extrabold text-amber-300 whitespace-nowrap shrink-0">3.000.000 ₫</span>
+                    <span class="text-sm sm:text-base font-mono font-extrabold text-amber-300 whitespace-nowrap shrink-0">999.000 ₫</span>
                 </div>
             </div>
 
@@ -1121,26 +1106,26 @@
             ];
 
             const TWENTY_CUSTOMERS = [
-                { name: 'Nguyễn Hoàng Nam', platform: 'Zalo', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-01', time: '08:12 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Trần Minh Khôi', platform: 'Facebook', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-02', time: '08:45 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Lê Thuỳ Dương', platform: 'Instagram', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-03', time: '09:10 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Phạm Quốc Bảo', platform: 'TikTok', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-04', time: '09:38 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Đỗ Gia Huy', platform: 'SMS', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-05', time: '10:04 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Vũ Thanh Hà', platform: 'X', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-06', time: '10:29 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Bùi Đức Anh', platform: 'Zalo', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-07', time: '11:02 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Ngô Phương Linh', platform: 'Facebook', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-08', time: '11:27 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Đặng Tuấn Kiệt', platform: 'Instagram', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-09', time: '11:55 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Hồ Ngọc Mai', platform: 'TikTok', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-10', time: '12:20 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Phan Văn Tài', platform: 'SMS', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-11', time: '12:52 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Dương Mỹ Duyên', platform: 'X', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-12', time: '13:18 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Lý Nhật Minh', platform: 'Zalo', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-13', time: '13:44 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Trịnh Bảo Châu', platform: 'Facebook', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-14', time: '14:10 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Mai Tiến Dũng', platform: 'Instagram', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-15', time: '14:36 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Đinh Khánh Vy', platform: 'TikTok', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-16', time: '15:01 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Cao Hữu Phước', platform: 'SMS', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-17', time: '15:28 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Tô Yến Nhi', platform: 'X', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-18', time: '15:54 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Lưu Quang Vinh', platform: 'Zalo', plan: 'Gói Tháng (1.000.000 ₫)', code: 'HS-2026-19', time: '16:19 Hôm nay', status: 'Đã kích hoạt' },
-                { name: 'Châu Hải Đăng', platform: 'Facebook', plan: 'Gói 1 Năm (3.000.000 ₫)', code: 'HS-2026-20', time: '16:48 Hôm nay', status: 'Đã kích hoạt' }
+                { name: 'Nguyễn Hoàng Nam', platform: 'Zalo', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-01', time: '08:12 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Trần Minh Khôi', platform: 'Facebook', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-02', time: '08:45 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Lê Thuỳ Dương', platform: 'Instagram', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-03', time: '09:10 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Phạm Quốc Bảo', platform: 'TikTok', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-04', time: '09:38 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Đỗ Gia Huy', platform: 'SMS', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-05', time: '10:04 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Vũ Thanh Hà', platform: 'X', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-06', time: '10:29 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Bùi Đức Anh', platform: 'Zalo', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-07', time: '11:02 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Ngô Phương Linh', platform: 'Facebook', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-08', time: '11:27 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Đặng Tuấn Kiệt', platform: 'Instagram', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-09', time: '11:55 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Hồ Ngọc Mai', platform: 'TikTok', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-10', time: '12:20 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Phan Văn Tài', platform: 'SMS', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-11', time: '12:52 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Dương Mỹ Duyên', platform: 'X', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-12', time: '13:18 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Lý Nhật Minh', platform: 'Zalo', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-13', time: '13:44 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Trịnh Bảo Châu', platform: 'Facebook', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-14', time: '14:10 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Mai Tiến Dũng', platform: 'Instagram', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-15', time: '14:36 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Đinh Khánh Vy', platform: 'TikTok', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-16', time: '15:01 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Cao Hữu Phước', platform: 'SMS', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-17', time: '15:28 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Tô Yến Nhi', platform: 'X', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-18', time: '15:54 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Lưu Quang Vinh', platform: 'Zalo', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-19', time: '16:19 Hôm nay', status: 'Đã kích hoạt' },
+                { name: 'Châu Hải Đăng', platform: 'Facebook', plan: 'Gói Vĩnh Viễn (999.000 ₫)', code: 'HS-2026-20', time: '16:48 Hôm nay', status: 'Đã kích hoạt' }
             ];
 
             function sanitizeSupportedItems(list) {
