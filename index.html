@@ -54,14 +54,18 @@
             }
         }
 
-        /* Animated cyber/hacker backdrop layer (never blocks clicks) */
+        /* Animated cyber/hacker backdrop layer (strictly non-interactive) */
         .cyber-backdrop {
             position: fixed;
             inset: 0;
             z-index: 0;
-            pointer-events: none;
+            pointer-events: none !important;
             overflow: hidden;
             background: radial-gradient(circle at 50% 24%, rgba(6, 182, 212, 0.16), rgba(3, 7, 18, 0.96) 68%);
+        }
+
+        .cyber-backdrop * {
+            pointer-events: none !important;
         }
 
         #matrix-canvas {
@@ -70,7 +74,6 @@
             width: 100%;
             height: 100%;
             opacity: 0.26;
-            pointer-events: none;
         }
 
         .hacker-bg-svg {
@@ -80,7 +83,6 @@
             height: 100%;
             object-fit: cover;
             opacity: 0.24;
-            pointer-events: none;
             animation: hackerAuraPulse 8.5s ease-in-out infinite;
         }
 
@@ -94,7 +96,6 @@
             margin-top: -170px;
             border-radius: 9999px;
             border: 1px solid rgba(34, 211, 238, 0.24);
-            pointer-events: none;
             animation: radarExpand 5.5s ease-out infinite;
         }
 
@@ -113,7 +114,6 @@
                 rgba(34, 211, 238, 0.08) 50%,
                 transparent 100%
             );
-            pointer-events: none;
             animation: scanlineTravel 7.5s linear infinite;
         }
 
@@ -150,10 +150,10 @@
 
         /* Glassmorphic cyber cards */
         .glass-panel {
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(15, 23, 42, 0.82);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.22);
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -161,6 +161,20 @@
             transform: translateY(-2px);
             border-color: rgba(34, 211, 238, 0.55);
             box-shadow: 0 14px 30px -10px rgba(6, 182, 212, 0.24);
+        }
+
+        /* Modal backdrop controlled explicitly via display: none / flex */
+        .ake-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.875rem;
+            background: rgba(2, 6, 23, 0.84);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
 
         /* Bottom marquee scroll */
@@ -251,7 +265,7 @@
         <div class="cyber-scanline"></div>
     </div>
 
-    <!-- Main Container -->
+    <!-- Main Interactive Workspace -->
     <div class="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-6 sm:space-y-8 w-full">
 
         <!-- Header -->
@@ -337,9 +351,9 @@
                 </div>
             </div>
 
-            <!-- Header Actions -->
+            <!-- Header Actions with Direct onclick + addEventListener -->
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
-                <button type="button" id="copy-phone-header-btn"
+                <button type="button" id="copy-phone-header-btn" onclick="window.akeCopyPhone()"
                     class="w-full sm:w-auto justify-center px-3 py-2.5 sm:px-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-xs sm:text-sm font-mono font-bold inline-flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer">
                     <i class="fa-regular fa-copy shrink-0"></i>
                     <span class="truncate">0528.171.057</span>
@@ -351,13 +365,13 @@
                     <span class="truncate">Chat Zalo</span>
                 </a>
 
-                <button type="button" id="open-sale-modal-btn"
+                <button type="button" id="open-sale-modal-btn" onclick="window.akeOpenSaleModal()"
                     class="w-full sm:w-auto justify-center px-3 py-2.5 sm:px-3.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer">
                     <i class="fa-solid fa-tag shrink-0"></i>
                     <span class="truncate">Mua Key</span>
                 </button>
 
-                <button type="button" id="open-key-modal-btn"
+                <button type="button" id="open-key-modal-btn" onclick="window.akeOpenKeyModal()"
                     class="w-full sm:w-auto justify-center px-3 py-2.5 sm:px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 sm:gap-2 shadow-lg shadow-cyan-950/50 transition-all cursor-pointer">
                     <i class="fa-solid fa-key shrink-0"></i>
                     <span class="truncate">Kích Hoạt Key</span>
@@ -401,7 +415,7 @@
             </div>
         </section>
 
-        <!-- Strictly 6 Platforms: Zalo, Facebook, Instagram, X, TikTok, SMS -->
+        <!-- 6 Platforms: Zalo, Facebook, Instagram, X, TikTok, SMS -->
         <section aria-labelledby="platforms-heading" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div class="min-w-0">
@@ -416,7 +430,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="platform-grid">
                 <!-- 1. Zalo -->
-                <button type="button" data-platform="zalo"
+                <button type="button" data-platform="zalo" onclick="window.akeOpenPlatformModal('zalo')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -441,7 +455,7 @@
                 </button>
 
                 <!-- 2. Facebook -->
-                <button type="button" data-platform="facebook"
+                <button type="button" data-platform="facebook" onclick="window.akeOpenPlatformModal('facebook')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -465,7 +479,7 @@
                 </button>
 
                 <!-- 3. Instagram -->
-                <button type="button" data-platform="instagram"
+                <button type="button" data-platform="instagram" onclick="window.akeOpenPlatformModal('instagram')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -498,7 +512,7 @@
                 </button>
 
                 <!-- 4. X -->
-                <button type="button" data-platform="x"
+                <button type="button" data-platform="x" onclick="window.akeOpenPlatformModal('x')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -522,7 +536,7 @@
                 </button>
 
                 <!-- 5. TikTok -->
-                <button type="button" data-platform="tiktok"
+                <button type="button" data-platform="tiktok" onclick="window.akeOpenPlatformModal('tiktok')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -546,7 +560,7 @@
                 </button>
 
                 <!-- 6. SMS (Phone number only) -->
-                <button type="button" data-platform="sms"
+                <button type="button" data-platform="sms" onclick="window.akeOpenPlatformModal('sms')"
                     class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
                     <div class="flex items-center justify-between mb-4">
                         <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
@@ -637,7 +651,7 @@
                 <p class="text-slate-400 mt-0.5">Liên hệ Zalo &amp; SĐT: <span class="font-mono font-bold text-cyan-300">0528.171.057</span></p>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-                <button type="button" id="copy-phone-footer-btn"
+                <button type="button" id="copy-phone-footer-btn" onclick="window.akeCopyPhone()"
                     class="w-full sm:w-auto justify-center px-3 py-2 sm:px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-mono font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-colors">
                     <i class="fa-regular fa-copy shrink-0"></i>
                     <span class="truncate">Sao chép SĐT</span>
@@ -660,7 +674,7 @@
     </div>
 
     <!-- Platform Modal -->
-    <div id="platform-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div id="platform-modal" class="ake-modal-overlay" onclick="if(event.target===this) window.akeClosePlatformModal()">
         <div class="glass-panel w-full max-w-lg rounded-3xl p-4 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
                 <div class="flex items-center gap-3 min-w-0">
@@ -673,24 +687,24 @@
                         <p class="text-xs text-slate-400">Ake Support • Hỗ trợ 24/7</p>
                     </div>
                 </div>
-                <button type="button" id="close-platform-modal-btn"
+                <button type="button" id="close-platform-modal-btn" onclick="window.akeClosePlatformModal()"
                     class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <form id="platform-action-form" class="space-y-4">
+            <form id="platform-action-form" onsubmit="return window.akeSubmitPlatformAction(event)" class="space-y-4">
                 <div id="identifier-mode-selector">
                     <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-2">
                         Chọn loại thông tin nhập:
                     </label>
                     <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
-                        <button type="button" id="mode-uid-btn"
+                        <button type="button" id="mode-uid-btn" onclick="window.akeSetIdentifierMode('uid')"
                             class="py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold bg-cyan-500 text-slate-950 inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                             <i class="fa-solid fa-link shrink-0"></i>
                             <span class="truncate">Link / UID</span>
                         </button>
-                        <button type="button" id="mode-phone-btn"
+                        <button type="button" id="mode-phone-btn" onclick="window.akeSetIdentifierMode('phone')"
                             class="py-2.5 px-2.5 sm:px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer">
                             <i class="fa-solid fa-phone shrink-0"></i>
                             <span class="truncate">Số Điện Thoại</span>
@@ -737,12 +751,12 @@
                             <i class="fa-solid fa-comment-dots"></i>
                             <span>Chat Zalo 0528.171.057</span>
                         </a>
-                        <button type="button" id="copy-phone-modal-btn"
+                        <button type="button" id="copy-phone-modal-btn" onclick="window.akeCopyPhone()"
                             class="justify-center px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-regular fa-copy"></i>
                             <span>Sao chép 0528.171.057</span>
                         </button>
-                        <button type="button" id="open-key-from-notice-btn"
+                        <button type="button" id="open-key-from-notice-btn" onclick="window.akeClosePlatformModal(); window.akeOpenKeyModal();"
                             class="justify-center px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-key"></i>
                             <span>Nhập Key Kích Hoạt</span>
@@ -751,7 +765,7 @@
                 </div>
 
                 <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-2.5 pt-2">
-                    <button type="button" id="cancel-platform-modal-btn"
+                    <button type="button" id="cancel-platform-modal-btn" onclick="window.akeClosePlatformModal()"
                         class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold inline-flex items-center cursor-pointer">
                         Đóng
                     </button>
@@ -766,7 +780,7 @@
     </div>
 
     <!-- Key Activation Modal -->
-    <div id="key-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div id="key-modal" class="ake-modal-overlay" onclick="if(event.target===this) window.akeCloseKeyModal()">
         <div class="glass-panel w-full max-w-md rounded-3xl p-4 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -778,13 +792,13 @@
                         <p class="text-xs text-slate-400">Ake Support License System</p>
                     </div>
                 </div>
-                <button type="button" id="close-key-modal-btn"
+                <button type="button" id="close-key-modal-btn" onclick="window.akeCloseKeyModal()"
                     class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <form id="key-activation-form" class="space-y-3.5">
+            <form id="key-activation-form" onsubmit="return window.akeSubmitKeyActivation(event)" class="space-y-3.5">
                 <div>
                     <label id="license-key-input-label" for="license-key-input" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-400 mb-1.5">
                         Nhập mã Key kích hoạt
@@ -795,21 +809,8 @@
 
                 <div id="key-feedback-box" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-semibold"></div>
 
-                <div id="activated-keys-section" class="hidden rounded-2xl bg-slate-900/80 border border-cyan-500/30 p-3.5 space-y-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300">
-                            <i class="fa-solid fa-circle-check mr-1"></i>Key Đã Kích Hoạt
-                        </span>
-                        <button type="button" id="cancel-all-keys-btn"
-                            class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/35 text-[11px] font-bold cursor-pointer transition-colors shrink-0">
-                            Huỷ tất cả key
-                        </button>
-                    </div>
-                    <div id="activated-keys-list" class="space-y-2"></div>
-                </div>
-
                 <div class="flex items-center justify-between gap-2 pt-1">
-                    <button type="button" id="lock-key-btn"
+                    <button type="button" id="lock-key-btn" onclick="window.akeClearAllKeys('Đã huỷ key và đặt lại trạng thái chưa kích hoạt.')"
                         class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer">
                         Huỷ key
                     </button>
@@ -823,7 +824,7 @@
     </div>
 
     <!-- Glassmorphic "Liên Hệ Sale Mua Key" Modal -->
-    <div id="sale-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div id="sale-modal" class="ake-modal-overlay" onclick="if(event.target===this) window.akeCloseSaleModal()">
         <div class="glass-panel w-full max-w-md rounded-3xl p-4 sm:p-6 space-y-4 border border-cyan-400/25 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-800/90 pb-3.5">
                 <div class="flex items-center gap-3 min-w-0">
@@ -835,7 +836,7 @@
                         <p class="text-xs text-slate-400">Ake Support • Hỗ trợ 24/7</p>
                     </div>
                 </div>
-                <button type="button" id="close-sale-modal-btn"
+                <button type="button" id="close-sale-modal-btn" onclick="window.akeCloseSaleModal()"
                     class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 flex items-center justify-center shrink-0 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -862,7 +863,7 @@
                     <p class="text-[11px] text-slate-400">Ake Support • Số điện thoại</p>
                     <p class="text-sm font-mono font-extrabold text-emerald-400 mt-0.5 truncate">0528.171.057</p>
                 </div>
-                <button type="button" id="copy-phone-sale-btn"
+                <button type="button" id="copy-phone-sale-btn" onclick="window.akeCopyPhone()"
                     class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0">
                     <i class="fa-regular fa-copy"></i>
                     <span>Sao chép SĐT</span>
@@ -876,7 +877,7 @@
                     <span>Chat Zalo Ake Support (0528.171.057)</span>
                 </a>
 
-                <button type="button" id="open-key-from-sale-btn"
+                <button type="button" id="open-key-from-sale-btn" onclick="window.akeCloseSaleModal(); window.akeOpenKeyModal();"
                     class="w-full py-2.5 px-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-key"></i>
                     <span>Đã Có Key? Nhập Kích Hoạt Ngay</span>
@@ -885,8 +886,97 @@
         </div>
     </div>
 
+    <!-- Execution Countdown Modal (5 -> 1 -> Redirect Zalo) -->
+    <div id="execution-modal" class="ake-modal-overlay" style="z-index: 55;">
+        <div class="relative w-full max-w-md rounded-3xl p-5 sm:p-7 space-y-5 bg-slate-950/95 backdrop-blur-2xl border border-cyan-400/40 text-center shadow-[0_0_50px_-10px_rgba(34,211,238,0.4)] overflow-hidden">
+            <!-- Top neon accent bar & subtle radial glow -->
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-emerald-400"></div>
+            <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-48 rounded-full bg-cyan-500/15 blur-3xl"></div>
+
+            <!-- Glowing Multi-Ring Radar Scanner Icon -->
+            <div class="relative mx-auto w-20 h-20 flex items-center justify-center">
+                <span class="absolute inset-0 rounded-full border border-cyan-400/30 animate-ping" style="animation-duration: 2.2s;"></span>
+                <span class="absolute inset-1.5 rounded-full border border-dashed border-cyan-300/45 animate-spin" style="animation-duration: 9s;"></span>
+                <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/25 via-sky-500/15 to-blue-600/25 border border-cyan-300/50 text-cyan-300 flex items-center justify-center shadow-[0_0_25px_rgba(34,211,238,0.35)]">
+                    <i class="fa-solid fa-satellite-dish text-2xl"></i>
+                </div>
+                <span class="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 ring-4 ring-slate-950 animate-pulse"></span>
+            </div>
+
+            <!-- Platform Tag, Status Title & Target Pill Card -->
+            <div class="space-y-2.5 relative">
+                <span id="exec-platform-tag" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wide bg-cyan-500/15 text-cyan-200 border border-cyan-400/35 shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    ZALO • ĐỒNG BỘ DỮ LIỆU
+                </span>
+                <h3 id="exec-status-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug tracking-tight">
+                    Đang thực thi vào tài khoản đối phương...
+                </h3>
+                <div class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-2xl bg-amber-500/10 border border-amber-400/35 max-w-full">
+                    <i class="fa-solid fa-crosshairs text-amber-400 text-xs shrink-0"></i>
+                    <p id="exec-target-info" class="text-xs sm:text-sm font-mono font-bold text-amber-300 break-all">
+                        Số điện thoại / Mục tiêu cần xem: 0912345678
+                    </p>
+                </div>
+            </div>
+
+            <!-- Circular Progress Ring + Glowing Linear Bar (5 -> 1) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-slate-900/95 to-slate-950/95 border border-cyan-500/25 shadow-inner space-y-4">
+                <div class="flex items-center justify-between text-xs font-mono">
+                    <span class="inline-flex items-center gap-1.5 text-slate-300">
+                        <i class="fa-solid fa-server text-cyan-400 text-[11px]"></i>
+                        <span>Tiến trình kết nối máy chủ</span>
+                    </span>
+                    <span id="exec-countdown-label" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 font-bold">
+                        Còn 5 giây
+                    </span>
+                </div>
+
+                <!-- Circular SVG Countdown Dial -->
+                <div class="relative mx-auto w-28 h-28 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90 drop-shadow-[0_0_12px_rgba(34,211,238,0.45)]" viewBox="0 0 112 112">
+                        <defs>
+                            <linearGradient id="execRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#22d3ee"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#34d399"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="56" cy="56" r="46" fill="none" stroke="rgba(30, 41, 59, 0.9)" stroke-width="8"/>
+                        <circle id="exec-ring-progress" cx="56" cy="56" r="46" fill="none" stroke="url(#execRingGrad)" stroke-width="8"
+                            stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="231.2"
+                            style="transition: stroke-dashoffset 0.7s ease;"/>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="exec-countdown-number" class="text-4xl sm:text-5xl font-mono font-extrabold bg-gradient-to-b from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent leading-none">
+                            5
+                        </span>
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 mt-1">GIÂY</span>
+                    </div>
+                </div>
+
+                <!-- Glowing Progress Track -->
+                <div class="w-full h-2.5 rounded-full bg-slate-800/90 p-0.5 border border-slate-700/70 overflow-hidden">
+                    <div id="exec-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 rounded-full shadow-[0_0_12px_rgba(34,211,238,0.7)] transition-all duration-700" style="width: 20%;"></div>
+                </div>
+            </div>
+
+            <div id="exec-action-buttons" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-1">
+                <a id="exec-open-zalo-btn" href="https://zalo.me/" target="_blank" rel="noopener noreferrer"
+                    class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-[0_0_24px_-4px_rgba(34,211,238,0.65)] transition-all">
+                    <i class="fa-solid fa-message"></i>
+                    <span>Bắt Đầu Xem Tin Nhắn Zalo</span>
+                </a>
+                <button type="button" id="close-exec-modal-btn" onclick="window.akeCloseExecutionModal()"
+                    class="w-full sm:w-auto justify-center px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold inline-flex items-center cursor-pointer transition-colors">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Non-blocking Toast Message Box -->
-    <div id="toast-box" class="fixed top-4 right-4 left-4 sm:left-auto z-[60] hidden max-w-sm sm:ml-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border backdrop-blur-md"></div>
+    <div id="toast-box" style="display: none; pointer-events: none;" class="fixed top-4 right-4 left-4 sm:left-auto z-[60] max-w-sm sm:ml-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border backdrop-blur-md"></div>
 
     <script>
         (function () {
@@ -897,6 +987,17 @@
             const SUPPORT_PHONE = '0528171057';
             const SUPPORT_PHONE_DISPLAY = '0528.171.057';
             const UNACTIVATED_NOTICE = 'Bạn chưa kích hoạt key vui lòng liên hệ Ake Support và số điện thoại 0528.171.057 để mua key';
+
+            // Explicit display helpers so hidden overlays never block mouse/touch input
+            function showModal(el) {
+                if (!el) return;
+                el.style.display = 'flex';
+            }
+
+            function hideModal(el) {
+                if (!el) return;
+                el.style.display = 'none';
+            }
 
             const fallbackMemory = new Map();
             const safeStorage = {
@@ -941,8 +1042,8 @@
                     uidPlaceholder: 'VD: https://zalo.me/0912345678 hoặc ID Zalo',
                     phonePlaceholder: 'VD: 0912345678',
                     services: [
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ',
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
+                        'Xem tin nhắn & đồng bộ dữ liệu Zalo',
+                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#0068FF"/><path d="M35.5 22.8c0-6.2-5.4-11.2-12-11.2s-12 5-12 11.2c0 3.3 1.6 6.3 4.1 8.4-.2 1.4-.9 3.1-1.9 4.2-.3.3-.1.8.3.8 2.1 0 4.6-.8 6.2-1.8 1 .2 2.1.4 3.3.4 6.6 0 12-5 12-11.2z" fill="#fff"/><text x="23.5" y="26.2" text-anchor="middle" fill="#0068FF" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="9.5">Zalo</text></svg>`
                 },
@@ -1013,9 +1114,9 @@
 
             const INITIAL_TICKETS = [
                 { id: 'AKE-812', platform: 'zalo', service: 'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ', note: 'Tài khoản doanh nghiệp', status: 'Hoàn tất' },
-                { id: 'AKE-815', platform: 'facebook', service: 'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ', note: 'Checkpoint 282', status: 'Đang xử lý' },
+                { id: 'AKE-815', platform: 'facebook', service: 'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ', note: 'Checkpoint 282', status: 'Hoàn tất' },
                 { id: 'AKE-819', platform: 'instagram', service: 'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu', note: 'Cần đồng bộ gấp', status: 'Hoàn tất' },
-                { id: 'AKE-823', platform: 'tiktok', service: 'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ', note: '', status: 'Đang xử lý' },
+                { id: 'AKE-823', platform: 'tiktok', service: 'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ', note: '', status: 'Hoàn tất' },
                 { id: 'AKE-827', platform: 'sms', service: 'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu', note: 'Sim nhận OTP', status: 'Hoàn tất' }
             ];
 
@@ -1121,22 +1222,15 @@
                     ? 'fixed top-4 right-4 left-4 sm:left-auto z-[60] max-w-sm sm:ml-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border backdrop-blur-md bg-rose-950/90 border-rose-500/50 text-rose-100'
                     : 'fixed top-4 right-4 left-4 sm:left-auto z-[60] max-w-sm sm:ml-auto rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border backdrop-blur-md bg-slate-900/95 border-cyan-400/50 text-cyan-100';
                 box.textContent = message;
-                box.classList.remove('hidden');
+                box.style.display = 'block';
 
                 toastTimer = setTimeout(() => {
-                    box.classList.add('hidden');
+                    box.style.display = 'none';
                 }, 3600);
             }
 
             function copyPhone() {
-                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                    navigator.clipboard.writeText(SUPPORT_PHONE).then(
-                        () => notify(`Đã sao chép số điện thoại ${SUPPORT_PHONE_DISPLAY}.`, 'success'),
-                        () => fallbackCopyText(SUPPORT_PHONE)
-                    );
-                } else {
-                    fallbackCopyText(SUPPORT_PHONE);
-                }
+                fallbackCopyText(SUPPORT_PHONE);
             }
 
             function fallbackCopyText(text) {
@@ -1150,9 +1244,16 @@
                     el.select();
                     document.execCommand('copy');
                     document.body.removeChild(el);
-                    notify(`Đã sao chép số điện thoại ${text}.`, 'success');
+                    notify(`Đã sao chép số điện thoại ${SUPPORT_PHONE_DISPLAY}.`, 'success');
                 } catch (_err) {
-                    notify(`Số điện thoại Ake Support: ${text}`, 'info');
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        navigator.clipboard.writeText(text).then(
+                            () => notify(`Đã sao chép số điện thoại ${SUPPORT_PHONE_DISPLAY}.`, 'success'),
+                            () => notify(`Số điện thoại Ake Support: ${SUPPORT_PHONE_DISPLAY}`, 'info')
+                        );
+                    } else {
+                        notify(`Số điện thoại Ake Support: ${SUPPORT_PHONE_DISPLAY}`, 'info');
+                    }
                 }
             }
 
@@ -1175,7 +1276,7 @@
                 if (!badge) return;
                 if (isLicensed()) {
                     badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
-                    badge.innerHTML = `<i class="fa-solid fa-lock-open text-[10px]"></i> ĐÃ KÍCH HOẠT KEY (${state.activatedKeys.length})`;
+                    badge.innerHTML = '<i class="fa-solid fa-lock-open text-[10px]"></i> ĐÃ KÍCH HOẠT KEY';
                 } else {
                     badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30';
                     badge.innerHTML = '<i class="fa-solid fa-lock text-[10px]"></i> CHƯA KÍCH HOẠT KEY';
@@ -1183,38 +1284,17 @@
             }
 
             function renderActivatedKeysPanel() {
-                const section = document.getElementById('activated-keys-section');
-                const listEl = document.getElementById('activated-keys-list');
                 const inputLabel = document.getElementById('license-key-input-label');
                 const submitBtn = document.getElementById('submit-key-btn');
-
-                if (!section || !listEl) return;
-
-                if (!isLicensed() || state.activatedKeys.length === 0) {
-                    section.classList.add('hidden');
-                    listEl.innerHTML = '';
-                    if (inputLabel) inputLabel.textContent = 'Nhập mã Key kích hoạt';
-                    if (submitBtn) submitBtn.textContent = 'Kích Hoạt Ngay';
-                    return;
+                if (inputLabel) inputLabel.textContent = 'Nhập mã Key kích hoạt';
+                if (submitBtn) {
+                    submitBtn.textContent = 'Kích Hoạt Ngay';
+                    if (isLicensed()) {
+                        submitBtn.classList.add('hidden');
+                    } else {
+                        submitBtn.classList.remove('hidden');
+                    }
                 }
-
-                section.classList.remove('hidden');
-                if (inputLabel) inputLabel.textContent = 'Thêm mã Key khác';
-                if (submitBtn) submitBtn.textContent = 'Thêm Key';
-
-                listEl.innerHTML = state.activatedKeys
-                    .map((k) => `
-                        <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950/80 border border-slate-800 px-3 py-2">
-                            <div class="min-w-0">
-                                <span class="font-mono text-xs font-bold text-cyan-300 break-all">${escapeHtml(k)}</span>
-                                <span class="ml-2 text-[10px] font-mono text-emerald-400">Hợp lệ</span>
-                            </div>
-                            <button type="button" data-remove-key="${escapeHtml(k)}"
-                                class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-bold cursor-pointer shrink-0 transition-colors">
-                                Huỷ key
-                            </button>
-                        </div>`)
-                    .join('');
             }
 
             function openKeyModal() {
@@ -1229,35 +1309,207 @@
                     input.value = '';
                 }
                 renderActivatedKeysPanel();
-                if (modal) {
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                }
-                if (input) input.focus();
+                showModal(modal);
+                if (input && !isLicensed()) input.focus();
             }
 
             function closeKeyModal() {
-                const modal = document.getElementById('key-modal');
-                if (modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
-                }
+                hideModal(document.getElementById('key-modal'));
             }
 
             function openSaleModal() {
-                const modal = document.getElementById('sale-modal');
-                if (modal) {
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                }
+                showModal(document.getElementById('sale-modal'));
             }
 
             function closeSaleModal() {
-                const modal = document.getElementById('sale-modal');
-                if (modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
+                hideModal(document.getElementById('sale-modal'));
+            }
+
+            function clearAllKeys(messageText) {
+                const keyInput = document.getElementById('license-key-input');
+                const keyFeedback = document.getElementById('key-feedback-box');
+                state.activatedKeys = [];
+                syncActivatedKeysStorage();
+                if (keyInput) keyInput.value = '';
+                updateLicenseBadge();
+                renderActivatedKeysPanel();
+                if (keyFeedback) {
+                    keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200';
+                    keyFeedback.textContent = messageText || 'Đã huỷ key kích hoạt.';
+                    keyFeedback.classList.remove('hidden');
                 }
+                notify(messageText || 'Đã huỷ key kích hoạt.', 'info');
+            }
+
+            function removeSingleKey(targetKey) {
+                const keyFeedback = document.getElementById('key-feedback-box');
+                state.activatedKeys = state.activatedKeys.filter((k) => k !== targetKey);
+                syncActivatedKeysStorage();
+                updateLicenseBadge();
+                renderActivatedKeysPanel();
+                if (keyFeedback) {
+                    keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200';
+                    keyFeedback.textContent = `Đã huỷ key ${targetKey}.`;
+                    keyFeedback.classList.remove('hidden');
+                }
+                notify(`Đã huỷ key ${targetKey}.`, 'info');
+            }
+
+            function submitKeyActivation(e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                const keyInput = document.getElementById('license-key-input');
+                const keyFeedback = document.getElementById('key-feedback-box');
+                const entered = (keyInput ? keyInput.value : '').trim().toUpperCase();
+
+                if (!entered || entered !== MASTER_KEY) {
+                    if (keyFeedback) {
+                        keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-950/80 border border-rose-500/40 text-rose-200';
+                        keyFeedback.textContent = `Sai mã Key kích hoạt! Vui lòng liên hệ Zalo/SĐT ${SUPPORT_PHONE_DISPLAY}.`;
+                        keyFeedback.classList.remove('hidden');
+                    }
+                    notify('Sai mã Key kích hoạt! Vui lòng kiểm tra lại.', 'error');
+                    return false;
+                }
+
+                if (!state.activatedKeys.includes(entered)) {
+                    state.activatedKeys.push(entered);
+                    syncActivatedKeysStorage();
+                }
+
+                if (keyInput) keyInput.value = '';
+                updateLicenseBadge();
+                renderActivatedKeysPanel();
+
+                if (keyFeedback) {
+                    keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
+                    keyFeedback.textContent = 'Kích hoạt key bản quyền thành công!';
+                    keyFeedback.classList.remove('hidden');
+                }
+                notify('Kích hoạt key bản quyền thành công!', 'success');
+                return false;
+            }
+
+            let execCountdownTimer = null;
+
+            function closeExecutionModal() {
+                if (execCountdownTimer) {
+                    clearInterval(execCountdownTimer);
+                    execCountdownTimer = null;
+                }
+                hideModal(document.getElementById('execution-modal'));
+            }
+
+            function buildZaloRedirectLinks() {
+                // Redirect to the user's own Zalo profile/app rather than opening the target's Zalo chat
+                return {
+                    appScheme: 'zalo://me',
+                    webFallback: 'https://zalo.me/'
+                };
+            }
+
+            function triggerZaloAppRedirect(links) {
+                if (!links) return;
+                try {
+                    const iframe = document.createElement('iframe');
+                    iframe.style.display = 'none';
+                    iframe.src = links.appScheme;
+                    document.body.appendChild(iframe);
+                    setTimeout(() => {
+                        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+                    }, 1200);
+                } catch (_err) {
+                    // Ignore iframe scheme error
+                }
+
+                setTimeout(() => {
+                    try {
+                        window.location.assign(links.webFallback);
+                    } catch (_err) {
+                        window.open(links.webFallback, '_blank', 'noopener,noreferrer');
+                    }
+                }, 450);
+            }
+
+            function startExecutionCountdown(platformKey, targetValue, serviceName) {
+                const meta = PLATFORM_META[platformKey] || PLATFORM_META.zalo;
+                const isZalo = platformKey === 'zalo';
+                const zaloLinks = isZalo ? buildZaloRedirectLinks() : null;
+
+                const modal = document.getElementById('execution-modal');
+                const tagEl = document.getElementById('exec-platform-tag');
+                const titleEl = document.getElementById('exec-status-title');
+                const targetEl = document.getElementById('exec-target-info');
+                const countNumEl = document.getElementById('exec-countdown-number');
+                const countLabelEl = document.getElementById('exec-countdown-label');
+                const progressEl = document.getElementById('exec-progress-bar');
+                const ringEl = document.getElementById('exec-ring-progress');
+                const actionsEl = document.getElementById('exec-action-buttons');
+                const openZaloBtn = document.getElementById('exec-open-zalo-btn');
+                const ringCircumference = 289;
+
+                if (execCountdownTimer) {
+                    clearInterval(execCountdownTimer);
+                    execCountdownTimer = null;
+                }
+
+                let remaining = 5;
+                if (tagEl) {
+                    tagEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span> ${escapeHtml(meta.name.toUpperCase())} • ${escapeHtml(serviceName)}`;
+                }
+                if (titleEl) titleEl.textContent = 'Đang thực thi vào tài khoản đối phương...';
+                if (targetEl) targetEl.textContent = `Số điện thoại / Mục tiêu cần xem: ${targetValue}`;
+                if (countNumEl) countNumEl.textContent = '5';
+                if (countLabelEl) countLabelEl.textContent = 'Còn 5 giây';
+                if (progressEl) progressEl.style.width = '20%';
+                if (ringEl) ringEl.style.strokeDashoffset = String(ringCircumference * 0.8);
+                if (actionsEl) {
+                    actionsEl.classList.add('hidden');
+                    actionsEl.classList.remove('flex');
+                }
+                if (openZaloBtn) {
+                    if (isZalo && zaloLinks) {
+                        openZaloBtn.href = zaloLinks.webFallback;
+                        openZaloBtn.innerHTML = '<i class="fa-solid fa-message"></i><span>Bắt Đầu Xem Tin Nhắn Zalo</span>';
+                        openZaloBtn.style.display = 'inline-flex';
+                    } else {
+                        openZaloBtn.style.display = 'none';
+                    }
+                }
+
+                showModal(modal);
+
+                execCountdownTimer = setInterval(() => {
+                    remaining -= 1;
+                    if (remaining >= 1) {
+                        const pct = Math.min(100, (6 - remaining) * 20);
+                        if (countNumEl) countNumEl.textContent = String(remaining);
+                        if (countLabelEl) countLabelEl.textContent = `Còn ${remaining} giây`;
+                        if (progressEl) progressEl.style.width = `${pct}%`;
+                        if (ringEl) ringEl.style.strokeDashoffset = String(ringCircumference * (1 - pct / 100));
+                        return;
+                    }
+
+                    clearInterval(execCountdownTimer);
+                    execCountdownTimer = null;
+
+                    if (countNumEl) countNumEl.textContent = '0';
+                    if (countLabelEl) countLabelEl.textContent = 'Hoàn tất 100%';
+                    if (progressEl) progressEl.style.width = '100%';
+                    if (ringEl) ringEl.style.strokeDashoffset = '0';
+                    if (actionsEl) {
+                        actionsEl.classList.remove('hidden');
+                        actionsEl.classList.add('flex');
+                    }
+
+                    if (isZalo && zaloLinks) {
+                        if (titleEl) titleEl.textContent = `Đã hiển thị số điện thoại ${targetValue} trên web!`;
+                        notify('Đang chuyển sang trang cá nhân Zalo của bạn...', 'success');
+                        triggerZaloAppRedirect(zaloLinks);
+                    } else {
+                        if (titleEl) titleEl.textContent = 'Đã thực thi thành công vào tài khoản đối phương!';
+                        notify(`Thực thi thành công trên ${meta.name}.`, 'success');
+                    }
+                }, 1000);
             }
 
             function syncIdentifierModeUI() {
@@ -1290,10 +1542,21 @@
                 }
             }
 
+            function setIdentifierMode(mode) {
+                const meta = PLATFORM_META[state.modalPlatform] || PLATFORM_META.zalo;
+                if (meta.phoneOnly) {
+                    state.identifierMode = 'phone';
+                } else {
+                    state.identifierMode = mode === 'phone' ? 'phone' : 'uid';
+                }
+                syncIdentifierModeUI();
+            }
+
             function openPlatformModal(platformKey) {
                 const meta = PLATFORM_META[platformKey] || PLATFORM_META.zalo;
                 state.modalPlatform = Object.prototype.hasOwnProperty.call(PLATFORM_META, platformKey) ? platformKey : 'zalo';
-                state.identifierMode = meta.phoneOnly ? 'phone' : 'uid';
+                // Default Zalo to phone mode for quick messaging lookup while keeping Link/UID switchable
+                state.identifierMode = meta.phoneOnly ? 'phone' : (state.modalPlatform === 'zalo' ? 'phone' : 'uid');
 
                 const modal = document.getElementById('platform-modal');
                 const iconEl = document.getElementById('modal-platform-icon');
@@ -1321,19 +1584,73 @@
 
                 syncIdentifierModeUI();
 
-                if (modal) {
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                }
+                showModal(modal);
                 if (inputEl) inputEl.focus();
             }
 
             function closePlatformModal() {
-                const modal = document.getElementById('platform-modal');
-                if (modal) {
-                    modal.classList.add('hidden');
-                    modal.classList.remove('flex');
+                hideModal(document.getElementById('platform-modal'));
+            }
+
+            function submitPlatformAction(e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                const identifierInput = document.getElementById('identifier-input');
+                const serviceSelect = document.getElementById('service-select');
+                const noteInput = document.getElementById('note-input');
+                const banner = document.getElementById('unactivated-notice-banner');
+                const bannerText = document.getElementById('unactivated-notice-text');
+
+                const p = state.modalPlatform || 'zalo';
+                const meta = PLATFORM_META[p] || PLATFORM_META.zalo;
+                const val = (identifierInput ? identifierInput.value : '').trim();
+
+                if (!val) {
+                    notify(
+                        meta.phoneOnly
+                            ? 'Vui lòng nhập số điện thoại SMS cần xử lý.'
+                            : 'Vui lòng nhập thông tin tài khoản cần xử lý.',
+                        'error'
+                    );
+                    if (identifierInput) identifierInput.focus();
+                    return false;
                 }
+
+                if ((meta.phoneOnly || state.identifierMode === 'phone') && !validPhone(val)) {
+                    notify('Số điện thoại không hợp lệ. Vui lòng nhập từ 8 đến 15 chữ số.', 'error');
+                    if (identifierInput) identifierInput.focus();
+                    return false;
+                }
+
+                if (!isLicensed()) {
+                    if (bannerText) bannerText.textContent = UNACTIVATED_NOTICE;
+                    if (banner) banner.classList.remove('hidden');
+                    notify(UNACTIVATED_NOTICE, 'error');
+                    return false;
+                }
+
+                const srv = serviceSelect ? serviceSelect.value : meta.services[0];
+                const note = noteInput ? noteInput.value.trim() : '';
+
+                const ticket = {
+                    id: 'AKE-' + String(Math.floor(100 + Math.random() * 900)),
+                    platform: p,
+                    service: srv,
+                    note: note ? `${val} • ${note}` : val,
+                    status: 'Hoàn tất'
+                };
+                state.tickets.unshift(ticket);
+                persistTickets();
+
+                closePlatformModal();
+                renderAllWorkspace();
+                startExecutionCountdown(p, val, srv);
+                return false;
+            }
+
+            function setFilterPlatform(filterKey) {
+                state.filterPlatform = filterKey || 'all';
+                renderFilters();
+                renderTickets();
             }
 
             function renderFilters() {
@@ -1351,7 +1668,7 @@
                         const cls = active
                             ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500 text-slate-950 cursor-pointer transition-colors'
                             : 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition-colors';
-                        return `<button type="button" data-filter="${opt.key}" class="${cls}">${escapeHtml(opt.label)}</button>`;
+                        return `<button type="button" data-filter="${opt.key}" onclick="window.akeSetFilterPlatform('${opt.key}')" class="${cls}">${escapeHtml(opt.label)}</button>`;
                     })
                     .join('');
             }
@@ -1375,31 +1692,18 @@
                 container.innerHTML = filtered
                     .map((t) => {
                         const meta = PLATFORM_META[t.platform] || PLATFORM_META.zalo;
-                        const isDone = t.status === 'Hoàn tất';
-                        const statusBadge = isDone
-                            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Hoàn tất</span>'
-                            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-400/30">Đang xử lý</span>';
-
-                        const actionBtn = isDone
-                            ? ''
-                            : `<button type="button" data-complete-ticket="${escapeHtml(t.id)}"
-                                class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-xs font-bold cursor-pointer transition-colors shrink-0">
-                                Đánh dấu hoàn tất
-                               </button>`;
+                        const statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Hoàn tất</span>';
 
                         return `
                             <div class="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div class="min-w-0 space-y-1">
                                     <div class="flex flex-wrap items-center gap-2">
+                                        ${statusBadge}
                                         <span class="font-mono text-xs font-bold text-cyan-300">${escapeHtml(t.id)}</span>
                                         <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${meta.badgeClass}">${escapeHtml(meta.name)}</span>
-                                        ${statusBadge}
                                     </div>
                                     <p class="text-sm font-bold text-white">${escapeHtml(t.service)}</p>
                                     ${t.note ? `<p class="text-xs text-slate-400">Ghi chú: ${escapeHtml(t.note)}</p>` : ''}
-                                </div>
-                                <div class="flex items-center gap-2 self-end sm:self-center">
-                                    ${actionBtn}
                                 </div>
                             </div>`;
                     })
@@ -1485,11 +1789,31 @@
                 }, 55);
             }
 
+            // Expose global handlers for direct onclick/onsubmit attributes
+            window.akeCopyPhone = copyPhone;
+            window.akeOpenKeyModal = openKeyModal;
+            window.akeCloseKeyModal = closeKeyModal;
+            window.akeOpenSaleModal = openSaleModal;
+            window.akeCloseSaleModal = closeSaleModal;
+            window.akeOpenPlatformModal = openPlatformModal;
+            window.akeClosePlatformModal = closePlatformModal;
+            window.akeCloseExecutionModal = closeExecutionModal;
+            window.akeSetIdentifierMode = setIdentifierMode;
+            window.akeSubmitPlatformAction = submitPlatformAction;
+            window.akeSubmitKeyActivation = submitKeyActivation;
+            window.akeClearAllKeys = clearAllKeys;
+            window.akeRemoveKey = removeSingleKey;
+            window.akeSetFilterPlatform = setFilterPlatform;
+
+            // Also attach standard addEventListener bindings alongside onclick
+            let listenersBound = false;
             function attachListeners() {
+                if (listenersBound) return;
+                listenersBound = true;
+
                 document.querySelectorAll('.platform-card').forEach((card) => {
                     card.addEventListener('click', () => {
-                        const p = card.getAttribute('data-platform') || 'zalo';
-                        openPlatformModal(p);
+                        openPlatformModal(card.getAttribute('data-platform') || 'zalo');
                     });
                 });
 
@@ -1502,10 +1826,9 @@
                 const closeKeyBtn = document.getElementById('close-key-modal-btn');
                 const openSaleBtn = document.getElementById('open-sale-modal-btn');
                 const closeSaleBtn = document.getElementById('close-sale-modal-btn');
-                const openKeyNoticeBtn = document.getElementById('open-key-from-notice-btn');
-                const openKeySaleBtn = document.getElementById('open-key-from-sale-btn');
                 const closePlatformBtn = document.getElementById('close-platform-modal-btn');
                 const cancelPlatformBtn = document.getElementById('cancel-platform-modal-btn');
+                const closeExecBtn = document.getElementById('close-exec-modal-btn');
 
                 if (openKeyBtn) openKeyBtn.addEventListener('click', openKeyModal);
                 if (closeKeyBtn) closeKeyBtn.addEventListener('click', closeKeyModal);
@@ -1513,227 +1836,25 @@
                 if (closeSaleBtn) closeSaleBtn.addEventListener('click', closeSaleModal);
                 if (closePlatformBtn) closePlatformBtn.addEventListener('click', closePlatformModal);
                 if (cancelPlatformBtn) cancelPlatformBtn.addEventListener('click', closePlatformModal);
-
-                if (openKeyNoticeBtn) {
-                    openKeyNoticeBtn.addEventListener('click', () => {
-                        closePlatformModal();
-                        openKeyModal();
-                    });
-                }
-                if (openKeySaleBtn) {
-                    openKeySaleBtn.addEventListener('click', () => {
-                        closeSaleModal();
-                        openKeyModal();
-                    });
-                }
-
-                ['platform-modal', 'key-modal', 'sale-modal'].forEach((id) => {
-                    const modal = document.getElementById(id);
-                    if (modal) {
-                        modal.addEventListener('click', (e) => {
-                            if (e.target === modal) {
-                                modal.classList.add('hidden');
-                                modal.classList.remove('flex');
-                            }
-                        });
-                    }
-                });
-
-                const keyForm = document.getElementById('key-activation-form');
-                const keyInput = document.getElementById('license-key-input');
-                const keyFeedback = document.getElementById('key-feedback-box');
-                const lockKeyBtn = document.getElementById('lock-key-btn');
-                const cancelAllKeysBtn = document.getElementById('cancel-all-keys-btn');
-                const activatedKeysList = document.getElementById('activated-keys-list');
-
-                function clearAllKeys(messageText) {
-                    state.activatedKeys = [];
-                    syncActivatedKeysStorage();
-                    if (keyInput) keyInput.value = '';
-                    updateLicenseBadge();
-                    renderActivatedKeysPanel();
-                    if (keyFeedback) {
-                        keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200';
-                        keyFeedback.textContent = messageText || 'Đã huỷ key kích hoạt.';
-                        keyFeedback.classList.remove('hidden');
-                    }
-                    notify(messageText || 'Đã huỷ key kích hoạt.', 'info');
-                }
-
-                if (keyForm) {
-                    keyForm.addEventListener('submit', (e) => {
-                        e.preventDefault();
-                        const entered = (keyInput ? keyInput.value : '').trim().toUpperCase();
-                        if (!entered || entered !== MASTER_KEY) {
-                            if (keyFeedback) {
-                                keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-rose-950/80 border border-rose-500/40 text-rose-200';
-                                keyFeedback.textContent = `Sai mã Key kích hoạt! Chỉ mã key hợp lệ mới được kích hoạt/thêm vào hệ thống. Liên hệ Zalo/SĐT ${SUPPORT_PHONE_DISPLAY}.`;
-                                keyFeedback.classList.remove('hidden');
-                            }
-                            notify('Sai mã Key kích hoạt! Vui lòng kiểm tra lại.', 'error');
-                            return;
-                        }
-
-                        const alreadyAdded = state.activatedKeys.includes(entered);
-                        if (!alreadyAdded) {
-                            state.activatedKeys.push(entered);
-                            syncActivatedKeysStorage();
-                        }
-
-                        if (keyInput) keyInput.value = '';
-                        updateLicenseBadge();
-                        renderActivatedKeysPanel();
-
-                        if (keyFeedback) {
-                            keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
-                            keyFeedback.textContent = alreadyAdded
-                                ? 'Mã key này đã có trong danh sách đã kích hoạt.'
-                                : 'Kích hoạt / thêm key bản quyền thành công!';
-                            keyFeedback.classList.remove('hidden');
-                        }
-                        notify(alreadyAdded ? 'Mã key này đã được kích hoạt.' : 'Kích hoạt key thành công cho Ake Support.', 'success');
-                    });
-                }
-
-                if (activatedKeysList) {
-                    activatedKeysList.addEventListener('click', (e) => {
-                        const btn = e.target.closest('[data-remove-key]');
-                        if (!btn) return;
-                        const targetKey = btn.getAttribute('data-remove-key');
-                        state.activatedKeys = state.activatedKeys.filter((k) => k !== targetKey);
-                        syncActivatedKeysStorage();
-                        updateLicenseBadge();
-                        renderActivatedKeysPanel();
-                        if (keyFeedback) {
-                            keyFeedback.className = 'rounded-xl px-3.5 py-2.5 text-xs font-semibold bg-slate-800 border border-slate-700 text-slate-200';
-                            keyFeedback.textContent = `Đã huỷ key ${targetKey}.`;
-                            keyFeedback.classList.remove('hidden');
-                        }
-                        notify(`Đã huỷ key ${targetKey}.`, 'info');
-                    });
-                }
-
-                if (cancelAllKeysBtn) {
-                    cancelAllKeysBtn.addEventListener('click', () => {
-                        clearAllKeys('Đã huỷ tất cả key đã kích hoạt.');
-                    });
-                }
-
-                if (lockKeyBtn) {
-                    lockKeyBtn.addEventListener('click', () => {
-                        clearAllKeys('Đã huỷ key và đặt lại trạng thái chưa kích hoạt.');
-                    });
-                }
-
-                const uidBtn = document.getElementById('mode-uid-btn');
-                const phoneBtn = document.getElementById('mode-phone-btn');
-                if (uidBtn) {
-                    uidBtn.addEventListener('click', () => {
-                        const meta = PLATFORM_META[state.modalPlatform] || PLATFORM_META.zalo;
-                        if (meta.phoneOnly) return;
-                        state.identifierMode = 'uid';
-                        syncIdentifierModeUI();
-                    });
-                }
-                if (phoneBtn) {
-                    phoneBtn.addEventListener('click', () => {
-                        state.identifierMode = 'phone';
-                        syncIdentifierModeUI();
-                    });
-                }
-
-                const actionForm = document.getElementById('platform-action-form');
-                const identifierInput = document.getElementById('identifier-input');
-                const serviceSelect = document.getElementById('service-select');
-                const noteInput = document.getElementById('note-input');
-                const banner = document.getElementById('unactivated-notice-banner');
-                const bannerText = document.getElementById('unactivated-notice-text');
-
-                if (actionForm) {
-                    actionForm.addEventListener('submit', (e) => {
-                        e.preventDefault();
-                        const p = state.modalPlatform || 'zalo';
-                        const meta = PLATFORM_META[p] || PLATFORM_META.zalo;
-                        const val = (identifierInput ? identifierInput.value : '').trim();
-
-                        if (!val) {
-                            notify(
-                                meta.phoneOnly
-                                    ? 'Vui lòng nhập số điện thoại SMS cần xử lý.'
-                                    : 'Vui lòng nhập thông tin tài khoản cần xử lý.',
-                                'error'
-                            );
-                            if (identifierInput) identifierInput.focus();
-                            return;
-                        }
-
-                        if ((meta.phoneOnly || state.identifierMode === 'phone') && !validPhone(val)) {
-                            notify('Số điện thoại không hợp lệ. Vui lòng nhập từ 8 đến 15 chữ số.', 'error');
-                            if (identifierInput) identifierInput.focus();
-                            return;
-                        }
-
-                        if (!isLicensed()) {
-                            if (bannerText) bannerText.textContent = UNACTIVATED_NOTICE;
-                            if (banner) banner.classList.remove('hidden');
-                            notify(UNACTIVATED_NOTICE, 'error');
-                            return;
-                        }
-
-                        const srv = serviceSelect ? serviceSelect.value : meta.services[0];
-                        const note = noteInput ? noteInput.value.trim() : '';
-
-                        const ticket = {
-                            id: 'AKE-' + String(Math.floor(100 + Math.random() * 900)),
-                            platform: p,
-                            service: srv,
-                            note,
-                            status: 'Đang xử lý'
-                        };
-                        state.tickets.unshift(ticket);
-                        persistTickets();
-
-                        closePlatformModal();
-                        renderAllWorkspace();
-                        notify(`Đã tạo yêu cầu ${ticket.id} trên ${meta.name}.`, 'success');
-                    });
-                }
-
-                const filterBar = document.getElementById('platform-filter-bar');
-                if (filterBar) {
-                    filterBar.addEventListener('click', (e) => {
-                        const btn = e.target.closest('[data-filter]');
-                        if (!btn) return;
-                        state.filterPlatform = btn.getAttribute('data-filter') || 'all';
-                        renderFilters();
-                        renderTickets();
-                    });
-                }
-
-                const ticketsList = document.getElementById('tickets-list');
-                if (ticketsList) {
-                    ticketsList.addEventListener('click', (e) => {
-                        const btn = e.target.closest('[data-complete-ticket]');
-                        if (!btn) return;
-                        const id = btn.getAttribute('data-complete-ticket');
-                        const item = state.tickets.find((t) => t.id === id);
-                        if (item) {
-                            item.status = 'Hoàn tất';
-                            persistTickets();
-                            renderTickets();
-                            notify(`Đã cập nhật ${id} sang trạng thái Hoàn tất.`, 'success');
-                        }
-                    });
-                }
+                if (closeExecBtn) closeExecBtn.addEventListener('click', closeExecutionModal);
             }
 
-            window.addEventListener('DOMContentLoaded', () => {
+            let appInitialized = false;
+            function initApp() {
+                if (appInitialized) return;
+                appInitialized = true;
                 startMatrixBackground();
                 renderCustomersTable();
                 renderTicker();
                 renderAllWorkspace();
                 attachListeners();
-            });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
         })();
     </script>
 </body>
