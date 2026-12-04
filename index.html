@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phần Mềm Xem Tin Nhắn Và Mở Khoá Tài Khoản - Ake Support</title>
+    <title>Phần mềm xem tin nhắn, định vị số điện thoại - Ake Support</title>
     <!-- Tailwind CSS CDN for responsive dark cyber layout -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -343,15 +343,15 @@
                         </span>
                     </div>
                     <h1 class="text-lg sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white mt-1.5 leading-snug">
-                        Phần Mềm Xem Tin Nhắn Và Mở Khoá Tài Khoản - Ake Support
+                        Phần mềm xem tin nhắn, định vị số điện thoại - Ake Support
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        Hỗ trợ 6 nền tảng • Liên hệ Zalo &amp; SĐT: <span class="font-mono font-bold text-cyan-300">0528.171.057</span>
+                        Hỗ trợ 9 nền tảng • Liên hệ Zalo &amp; SĐT: <span class="font-mono font-bold text-cyan-300">0528.171.057</span>
                     </p>
                 </div>
             </div>
 
-            <!-- Header Actions with Direct onclick + addEventListener -->
+            <!-- Header Actions -->
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full lg:w-auto shrink-0">
                 <button type="button" id="copy-phone-header-btn" onclick="window.akeCopyPhone()"
                     class="w-full sm:w-auto justify-center px-3 py-2.5 sm:px-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-xs sm:text-sm font-mono font-bold inline-flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer">
@@ -395,8 +395,8 @@
             <div class="glass-panel rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <p class="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">Hệ Thống Hỗ Trợ</p>
-                    <p class="text-xl sm:text-2xl font-extrabold text-white mt-1 whitespace-nowrap">6 Nền Tảng</p>
-                    <p class="text-xs text-slate-400 mt-0.5">Zalo • Facebook • Instagram • X • TikTok • SMS</p>
+                    <p class="text-xl sm:text-2xl font-extrabold text-white mt-1 whitespace-nowrap">9 Nền Tảng</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Zalo • Facebook • Instagram • X • TikTok • SMS • Snapchat • Telegram • WhatsApp</p>
                 </div>
                 <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-shield-halved text-lg"></i>
@@ -404,7 +404,7 @@
             </div>
         </section>
 
-        <!-- 6 Platforms: Zalo, Facebook, Instagram, X, TikTok, SMS -->
+        <!-- 9 Platforms: Zalo, Facebook, Instagram, X, TikTok, SMS, Snapchat, Telegram, WhatsApp -->
         <section aria-labelledby="platforms-heading" class="space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div class="min-w-0">
@@ -412,7 +412,7 @@
                         Chọn Nền Tảng Xem Tin Nhắn &amp; Mở Khoá Tài Khoản
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        Bấm vào 1 trong 6 nền tảng để mở khung thực thi. Riêng <b>SMS</b> chỉ yêu cầu nhập <b>Số Điện Thoại</b>.
+                        Bấm vào 1 trong 9 nền tảng để mở khung thực thi. Riêng <b>SMS</b> chỉ yêu cầu nhập <b>Số Điện Thoại</b>.
                     </p>
                 </div>
             </div>
@@ -573,11 +573,95 @@
                     </div>
                     <div>
                         <h3 class="text-lg font-extrabold text-white">SMS</h3>
-                        <p class="text-xs text-slate-400 mt-1">Theo dõi tin nhắn SMS &amp; đồng bộ theo SĐT</p>
+                        <p class="text-xs text-slate-400 mt-1">Theo dõi tin nhắn SMS &amp; định vị thời gian thực theo SĐT</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-emerald-400">
                         <span>CHỈ NHẬP SỐ ĐIỆN THOẠI</span>
                         <i class="fa-solid fa-phone text-[11px]"></i>
+                    </div>
+                </button>
+
+                <!-- 7. Snapchat -->
+                <button type="button" data-platform="snapchat" onclick="window.akeOpenPlatformModal('snapchat')"
+                    class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-full h-full">
+                                <rect width="48" height="48" rx="14" fill="#FFFC00"/>
+                                <path d="M24 12.5c-4.3 0-7.2 3-7.2 7.2 0 1.1.2 2.2.4 3-.4.2-.9.3-1.4.3-.7 0-1.4-.3-1.7-.3-.5 0-.9.4-.9.9 0 .6.6 1 1.4 1.3.7.3 1.4.5 1.5.9.1.5-.3 1.3-1.1 2.2-1.3 1.4-2.8 2.2-4.2 2.5-.5.1-.8.5-.7 1 .1.5.7.9 2.2 1.2.6.1 1 .3 1.2.9.2.6.3 1.1.9 1.1.5 0 1.2-.2 2.3-.2 1.3 0 2.5.4 3.9 1.1 1.2.6 2.3 1 3.4 1s2.2-.4 3.4-1c1.4-.7 2.6-1.1 3.9-1.1 1.1 0 1.8.2 2.3.2.6 0 .7-.5.9-1.1.2-.6.6-.8 1.2-.9 1.5-.3 2.1-.7 2.2-1.2.1-.5-.2-.9-.7-1-1.4-.3-2.9-1.1-4.2-2.5-.8-.9-1.2-1.7-1.1-2.2.1-.4.8-.6 1.5-.9.8-.3 1.4-.7 1.4-1.3 0-.5-.4-.9-.9-.9-.3 0-1 .3-1.7.3-.5 0-1-.1-1.4-.3.2-.8.4-1.9.4-3 0-4.2-2.9-7.2-7.2-7.2z" fill="#fff" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-800 text-cyan-300 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition-colors shrink-0">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">Snapchat</h3>
+                        <p class="text-xs text-slate-400 mt-1">Xem tin nhắn &amp; mở khoá tài khoản Snapchat</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-yellow-300">
+                        <span>LINK/UID • SĐT</span>
+                        <i class="fa-solid fa-ghost text-[11px]"></i>
+                    </div>
+                </button>
+
+                <!-- 8. Telegram -->
+                <button type="button" data-platform="telegram" onclick="window.akeOpenPlatformModal('telegram')"
+                    class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="tgTileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#38BDF8"/>
+                                        <stop offset="100%" stop-color="#0284C7"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="48" height="48" rx="14" fill="url(#tgTileGrad)"/>
+                                <path d="M35.2 14.3L11.8 23.3c-1.6.6-1.6 1.5-.3 1.9l6 1.9 13.9-8.8c.7-.4 1.3-.2.8.3L20.9 28.8l-.4 6.2c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.5c.4-1.6-.6-2.3-1.5-2.2z" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-800 text-cyan-300 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition-colors shrink-0">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">Telegram</h3>
+                        <p class="text-xs text-slate-400 mt-1">Đồng bộ tin nhắn &amp; mở khoá tài khoản Telegram</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-sky-300">
+                        <span>LINK/UID • SĐT</span>
+                        <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                    </div>
+                </button>
+
+                <!-- 9. WhatsApp -->
+                <button type="button" data-platform="whatsapp" onclick="window.akeOpenPlatformModal('whatsapp')"
+                    class="platform-card glass-panel group w-full text-left p-5 rounded-2xl flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-14 h-14 rounded-2xl overflow-hidden shadow-md shrink-0">
+                            <svg viewBox="0 0 48 48" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="waTileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#25D366"/>
+                                        <stop offset="100%" stop-color="#128C7E"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="48" height="48" rx="14" fill="url(#waTileGrad)"/>
+                                <path d="M24.2 12c-6.5 0-11.8 5.2-11.8 11.7 0 2.1.5 4.1 1.6 5.9L12 36l6.6-1.7c1.7.9 3.6 1.4 5.6 1.4 6.5 0 11.8-5.2 11.8-11.7S30.7 12 24.2 12zm0 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.9 1 1-3.8-.2-.4c-1-1.5-1.5-3.3-1.5-5.1 0-5.4 4.4-9.7 9.9-9.7 5.4 0 9.9 4.4 9.9 9.7 0 5.5-4.4 9.9-9.8 9.9zm5.4-7.3c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-800 text-cyan-300 group-hover:bg-cyan-400 group-hover:text-slate-950 flex items-center justify-center transition-colors shrink-0">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white">WhatsApp</h3>
+                        <p class="text-xs text-slate-400 mt-1">Xem tin nhắn &amp; mở khoá tài khoản WhatsApp</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-emerald-300">
+                        <span>LINK/UID • SĐT</span>
+                        <i class="fa-brands fa-whatsapp text-[12px]"></i>
                     </div>
                 </button>
             </div>
@@ -589,7 +673,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-white">Hàng Đợi Xử Lý &amp; Mở Khoá</h2>
-                        <p class="text-xs text-slate-400">Theo dõi trạng thái tác vụ trên 6 nền tảng</p>
+                        <p class="text-xs text-slate-400">Theo dõi trạng thái tác vụ trên 9 nền tảng</p>
                     </div>
                     <div id="platform-filter-bar" class="flex flex-wrap gap-1.5"></div>
                 </div>
@@ -636,7 +720,7 @@
         <!-- Footer -->
         <footer class="glass-panel rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
             <div class="min-w-0">
-                <p class="font-extrabold text-white">Phần Mềm Xem Tin Nhắn Và Mở Khoá Tài Khoản - Ake Support</p>
+                <p class="font-extrabold text-white">Phần mềm xem tin nhắn, định vị số điện thoại - Ake Support</p>
                 <p class="text-slate-400 mt-0.5">Liên hệ Zalo &amp; SĐT: <span class="font-mono font-bold text-cyan-300">0528.171.057</span></p>
             </div>
             <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
@@ -1027,8 +1111,7 @@
                     uidPlaceholder: 'VD: https://zalo.me/0912345678 hoặc ID Zalo',
                     phonePlaceholder: 'VD: 0912345678',
                     services: [
-                        'Xem tin nhắn & đồng bộ dữ liệu Zalo',
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ'
+                        'Xem tin nhắn & đồng bộ dữ liệu Zalo'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#0068FF"/><path d="M35.5 22.8c0-6.2-5.4-11.2-12-11.2s-12 5-12 11.2c0 3.3 1.6 6.3 4.1 8.4-.2 1.4-.9 3.1-1.9 4.2-.3.3-.1.8.3.8 2.1 0 4.6-.8 6.2-1.8 1 .2 2.1.4 3.3.4 6.6 0 12-5 12-11.2z" fill="#fff"/><text x="23.5" y="26.2" text-anchor="middle" fill="#0068FF" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="9.5">Zalo</text></svg>`
                 },
@@ -1039,9 +1122,7 @@
                     uidPlaceholder: 'VD: https://facebook.com/100084920192',
                     phonePlaceholder: 'VD: 0987654321',
                     services: [
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ',
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
-                        'Khôi phục tài khoản bị hack / đổi thông tin'
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#1877F2"/><path d="M26.7 38V25.3h4.2l.6-4.9h-4.8v-3.1c0-1.4.4-2.4 2.4-2.4h2.6v-4.4c-.4-.1-2-.2-3.8-.2-3.7 0-6.3 2.3-6.3 6.5v3.6h-4.2v4.9h4.2V38h5.1z" fill="#fff"/></svg>`
                 },
@@ -1052,9 +1133,7 @@
                     uidPlaceholder: 'VD: https://instagram.com/username_ig',
                     phonePlaceholder: 'VD: 0934567890',
                     services: [
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ',
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
-                        'Khôi phục tài khoản bị hack / đổi thông tin'
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><defs><linearGradient id="igMdlGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="50%" stop-color="#dc2743"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#igMdlGrad)"/><rect x="11" y="11" width="26" height="26" rx="7" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="24" cy="24" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="31.5" cy="16.5" r="1.7" fill="#fff"/></svg>`
                 },
@@ -1065,9 +1144,7 @@
                     uidPlaceholder: 'VD: https://x.com/ake_support_user',
                     phonePlaceholder: 'VD: 0905123456',
                     services: [
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ',
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
-                        'Khôi phục tài khoản bị hack / đổi thông tin'
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#0F172A"/><path d="M26.4 22.1L35.7 11.5h-2.2l-8.1 9.2-6.4-9.2H11.5l9.7 13.9-9.7 11.1h2.2l8.5-9.7 6.8 9.7h7.5l-10.1-14.4zm-3 3.4l-1-1.4-7.9-11.1h3.4l6.4 9 1 1.4 8.3 11.7h-3.4l-6.8-9.6z" fill="#fff"/></svg>`
                 },
@@ -1078,9 +1155,7 @@
                     uidPlaceholder: 'VD: https://www.tiktok.com/@user_demo',
                     phonePlaceholder: 'VD: 0978112233',
                     services: [
-                        'Mở khoá tài khoản bị vô hiệu hoá / đình chỉ',
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
-                        'Khôi phục tài khoản bị hack / đổi thông tin'
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#09090B"/><path d="M33.2 19.3c-2.2 0-4.2-.8-5.7-2.2v9.6c0 4.5-3.7 8.2-8.2 8.2s-8.2-3.7-8.2-8.2 3.7-8.2 8.2-8.2c.4 0 .8 0 1.2.1v4.2c-.4-.1-.8-.2-1.2-.2-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4V11.5h4.2c.3 2.6 2.5 4.7 5.2 4.7v3.1h.5z" fill="#fff"/></svg>`
                 },
@@ -1091,9 +1166,43 @@
                     uidPlaceholder: 'VD: 0912345678',
                     phonePlaceholder: 'VD: 0912345678',
                     services: [
-                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
+                        'Định vị theo thời gian thực'
                     ],
                     iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><defs><linearGradient id="smsMdlGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#smsMdlGrad)"/><path d="M13 15.5c0-1.9 1.6-3.5 3.5-3.5h15c1.9 0 3.5 1.6 3.5 3.5v10.5c0 1.9-1.6 3.5-3.5 3.5h-9.6l-6.4 5.2c-.5.4-1.2 0-1.2-.6V29.5h-.8c-1.9 0-3.5-1.6-3.5-3.5V15.5z" fill="#fff"/><circle cx="19" cy="20.8" r="1.6" fill="#059669"/><circle cx="24" cy="20.8" r="1.6" fill="#059669"/><circle cx="29" cy="20.8" r="1.6" fill="#059669"/></svg>`
+                },
+                snapchat: {
+                    name: 'Snapchat',
+                    phoneOnly: false,
+                    badgeClass: 'bg-yellow-400/20 text-yellow-300 border border-yellow-400/30',
+                    uidPlaceholder: 'VD: https://snapchat.com/add/username_snap',
+                    phonePlaceholder: 'VD: 0912345678',
+                    services: [
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
+                    ],
+                    iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><rect width="48" height="48" rx="14" fill="#FFFC00"/><path d="M24 12.5c-4.3 0-7.2 3-7.2 7.2 0 1.1.2 2.2.4 3-.4.2-.9.3-1.4.3-.7 0-1.4-.3-1.7-.3-.5 0-.9.4-.9.9 0 .6.6 1 1.4 1.3.7.3 1.4.5 1.5.9.1.5-.3 1.3-1.1 2.2-1.3 1.4-2.8 2.2-4.2 2.5-.5.1-.8.5-.7 1 .1.5.7.9 2.2 1.2.6.1 1 .3 1.2.9.2.6.3 1.1.9 1.1.5 0 1.2-.2 2.3-.2 1.3 0 2.5.4 3.9 1.1 1.2.6 2.3 1 3.4 1s2.2-.4 3.4-1c1.4-.7 2.6-1.1 3.9-1.1 1.1 0 1.8.2 2.3.2.6 0 .7-.5.9-1.1.2-.6.6-.8 1.2-.9 1.5-.3 2.1-.7 2.2-1.2.1-.5-.2-.9-.7-1-1.4-.3-2.9-1.1-4.2-2.5-.8-.9-1.2-1.7-1.1-2.2.1-.4.8-.6 1.5-.9.8-.3 1.4-.7 1.4-1.3 0-.5-.4-.9-.9-.9-.3 0-1 .3-1.7.3-.5 0-1-.1-1.4-.3.2-.8.4-1.9.4-3 0-4.2-2.9-7.2-7.2-7.2z" fill="#fff" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+                },
+                telegram: {
+                    name: 'Telegram',
+                    phoneOnly: false,
+                    badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
+                    uidPlaceholder: 'VD: https://t.me/username_tg hoặc ID Telegram',
+                    phonePlaceholder: 'VD: 0912345678',
+                    services: [
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
+                    ],
+                    iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><defs><linearGradient id="tgMdlGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#tgMdlGrad)"/><path d="M35.2 14.3L11.8 23.3c-1.6.6-1.6 1.5-.3 1.9l6 1.9 13.9-8.8c.7-.4 1.3-.2.8.3L20.9 28.8l-.4 6.2c.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.5c.4-1.6-.6-2.3-1.5-2.2z" fill="#fff"/></svg>`
+                },
+                whatsapp: {
+                    name: 'WhatsApp',
+                    phoneOnly: false,
+                    badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30',
+                    uidPlaceholder: 'VD: https://wa.me/84912345678 hoặc ID WhatsApp',
+                    phonePlaceholder: 'VD: 0912345678',
+                    services: [
+                        'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
+                    ],
+                    iconHtml: `<svg viewBox="0 0 48 48" class="w-full h-full"><defs><linearGradient id="waMdlGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#25D366"/><stop offset="100%" stop-color="#128C7E"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#waMdlGrad)"/><path d="M24.2 12c-6.5 0-11.8 5.2-11.8 11.7 0 2.1.5 4.1 1.6 5.9L12 36l6.6-1.7c1.7.9 3.6 1.4 5.6 1.4 6.5 0 11.8-5.2 11.8-11.7S30.7 12 24.2 12zm0 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.9 1 1-3.8-.2-.4c-1-1.5-1.5-3.3-1.5-5.1 0-5.4 4.4-9.7 9.9-9.7 5.4 0 9.9 4.4 9.9 9.7 0 5.5-4.4 9.9-9.8 9.9zm5.4-7.3c-.3-.1-1.8-.9-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z" fill="#fff"/></svg>`
                 }
             };
 
@@ -1794,40 +1903,6 @@
             window.akeRemoveKey = removeSingleKey;
             window.akeSetFilterPlatform = setFilterPlatform;
 
-            // Also attach standard addEventListener bindings alongside onclick
-            let listenersBound = false;
-            function attachListeners() {
-                if (listenersBound) return;
-                listenersBound = true;
-
-                document.querySelectorAll('.platform-card').forEach((card) => {
-                    card.addEventListener('click', () => {
-                        openPlatformModal(card.getAttribute('data-platform') || 'zalo');
-                    });
-                });
-
-                ['copy-phone-header-btn', 'copy-phone-footer-btn', 'copy-phone-modal-btn', 'copy-phone-sale-btn'].forEach((id) => {
-                    const btn = document.getElementById(id);
-                    if (btn) btn.addEventListener('click', copyPhone);
-                });
-
-                const openKeyBtn = document.getElementById('open-key-modal-btn');
-                const closeKeyBtn = document.getElementById('close-key-modal-btn');
-                const openSaleBtn = document.getElementById('open-sale-modal-btn');
-                const closeSaleBtn = document.getElementById('close-sale-modal-btn');
-                const closePlatformBtn = document.getElementById('close-platform-modal-btn');
-                const cancelPlatformBtn = document.getElementById('cancel-platform-modal-btn');
-                const closeExecBtn = document.getElementById('close-exec-modal-btn');
-
-                if (openKeyBtn) openKeyBtn.addEventListener('click', openKeyModal);
-                if (closeKeyBtn) closeKeyBtn.addEventListener('click', closeKeyModal);
-                if (openSaleBtn) openSaleBtn.addEventListener('click', openSaleModal);
-                if (closeSaleBtn) closeSaleBtn.addEventListener('click', closeSaleModal);
-                if (closePlatformBtn) closePlatformBtn.addEventListener('click', closePlatformModal);
-                if (cancelPlatformBtn) cancelPlatformBtn.addEventListener('click', closePlatformModal);
-                if (closeExecBtn) closeExecBtn.addEventListener('click', closeExecutionModal);
-            }
-
             let appInitialized = false;
             function initApp() {
                 if (appInitialized) return;
@@ -1836,7 +1911,6 @@
                 renderCustomersTable();
                 renderTicker();
                 renderAllWorkspace();
-                attachListeners();
             }
 
             if (document.readyState === 'loading') {
