@@ -1635,7 +1635,7 @@
                     id: 'AKE-' + String(Math.floor(100 + Math.random() * 900)),
                     platform: p,
                     service: srv,
-                    note: note ? `${val} • ${note}` : val,
+                    note: note,
                     status: 'Hoàn tất'
                 };
                 state.tickets.unshift(ticket);
@@ -1693,6 +1693,10 @@
                     .map((t) => {
                         const meta = PLATFORM_META[t.platform] || PLATFORM_META.zalo;
                         const statusBadge = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Hoàn tất</span>';
+                        const cleanNote = String(t.note || '')
+                            .replace(/^[^•]+•\s*/, '')
+                            .replace(/(?:\+?\d[\d\s().-]{6,}\d)/g, '')
+                            .trim();
 
                         return `
                             <div class="rounded-2xl border border-slate-800/90 bg-slate-900/75 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1703,7 +1707,7 @@
                                         <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold ${meta.badgeClass}">${escapeHtml(meta.name)}</span>
                                     </div>
                                     <p class="text-sm font-bold text-white">${escapeHtml(t.service)}</p>
-                                    ${t.note ? `<p class="text-xs text-slate-400">Ghi chú: ${escapeHtml(t.note)}</p>` : ''}
+                                    ${cleanNote ? `<p class="text-xs text-slate-400">Ghi chú: ${escapeHtml(cleanNote)}</p>` : ''}
                                 </div>
                             </div>`;
                     })
