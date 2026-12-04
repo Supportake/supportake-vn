@@ -955,7 +955,7 @@
         </div>
     </div>
 
-    <!-- Execution Countdown Modal (5 -> 1 -> Redirect Zalo) -->
+    <!-- Execution Countdown Modal (5 -> 1 -> Redirect Mobile App / Web) -->
     <div id="execution-modal" class="ake-modal-overlay" style="z-index: 55;">
         <div class="relative w-full max-w-md rounded-3xl p-5 sm:p-7 space-y-5 bg-slate-950/95 backdrop-blur-2xl border border-cyan-400/40 text-center shadow-[0_0_50px_-10px_rgba(34,211,238,0.4)] overflow-hidden">
             <!-- Top neon accent bar & subtle radial glow -->
@@ -1031,10 +1031,11 @@
             </div>
 
             <div id="exec-action-buttons" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 pt-1">
-                <a id="exec-open-zalo-btn" href="https://zalo.me/" target="_blank" rel="noopener noreferrer"
-                    class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-[0_0_24px_-4px_rgba(34,211,238,0.65)] transition-all">
+                <a id="exec-open-app-btn" href="https://zalo.me/" target="_blank" rel="noopener noreferrer"
+                    onclick="return window.akeHandleOpenPlatformApp(event)"
+                    class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 shadow-[0_0_24px_-4px_rgba(34,211,238,0.65)] transition-all cursor-pointer">
                     <i class="fa-solid fa-message"></i>
-                    <span>Bắt Đầu Xem Tin Nhắn Zalo</span>
+                    <span>Bắt Đầu Xem Tin Nhắn</span>
                 </a>
                 <button type="button" id="close-exec-modal-btn" onclick="window.akeCloseExecutionModal()"
                     class="w-full sm:w-auto justify-center px-4 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-bold inline-flex items-center cursor-pointer transition-colors">
@@ -1110,6 +1111,8 @@
                     badgeClass: 'bg-blue-500/20 text-blue-300 border border-blue-400/30',
                     uidPlaceholder: 'VD: https://zalo.me/0912345678 hoặc ID Zalo',
                     phonePlaceholder: 'VD: 0912345678',
+                    appScheme: 'zalo://me',
+                    webFallback: 'https://zalo.me/',
                     services: [
                         'Xem tin nhắn & đồng bộ dữ liệu Zalo'
                     ],
@@ -1121,6 +1124,8 @@
                     badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
                     uidPlaceholder: 'VD: https://facebook.com/100084920192',
                     phonePlaceholder: 'VD: 0987654321',
+                    appScheme: 'fb://profile',
+                    webFallback: 'https://m.facebook.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1132,6 +1137,8 @@
                     badgeClass: 'bg-pink-500/20 text-pink-300 border border-pink-400/30',
                     uidPlaceholder: 'VD: https://instagram.com/username_ig',
                     phonePlaceholder: 'VD: 0934567890',
+                    appScheme: 'instagram://user?username=',
+                    webFallback: 'https://www.instagram.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1143,6 +1150,8 @@
                     badgeClass: 'bg-slate-700/60 text-slate-200 border border-slate-500/40',
                     uidPlaceholder: 'VD: https://x.com/ake_support_user',
                     phonePlaceholder: 'VD: 0905123456',
+                    appScheme: 'twitter://timeline',
+                    webFallback: 'https://x.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1154,6 +1163,8 @@
                     badgeClass: 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30',
                     uidPlaceholder: 'VD: https://www.tiktok.com/@user_demo',
                     phonePlaceholder: 'VD: 0978112233',
+                    appScheme: 'snssdk1233://feed',
+                    webFallback: 'https://www.tiktok.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1165,6 +1176,8 @@
                     badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30',
                     uidPlaceholder: 'VD: 0912345678',
                     phonePlaceholder: 'VD: 0912345678',
+                    appScheme: 'sms:',
+                    webFallback: 'sms:',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu',
                         'Định vị theo thời gian thực'
@@ -1177,6 +1190,8 @@
                     badgeClass: 'bg-yellow-400/20 text-yellow-300 border border-yellow-400/30',
                     uidPlaceholder: 'VD: https://snapchat.com/add/username_snap',
                     phonePlaceholder: 'VD: 0912345678',
+                    appScheme: 'snapchat://',
+                    webFallback: 'https://web.snapchat.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1188,6 +1203,8 @@
                     badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
                     uidPlaceholder: 'VD: https://t.me/username_tg hoặc ID Telegram',
                     phonePlaceholder: 'VD: 0912345678',
+                    appScheme: 'tg://resolve',
+                    webFallback: 'https://web.telegram.org/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1199,6 +1216,8 @@
                     badgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30',
                     uidPlaceholder: 'VD: https://wa.me/84912345678 hoặc ID WhatsApp',
                     phonePlaceholder: 'VD: 0912345678',
+                    appScheme: 'whatsapp://send',
+                    webFallback: 'https://web.whatsapp.com/',
                     services: [
                         'Theo dõi tin nhắn vợ chồng và đồng bộ dữ liệu'
                     ],
@@ -1484,6 +1503,7 @@
             }
 
             let execCountdownTimer = null;
+            let activeRedirectLinks = null;
 
             function closeExecutionModal() {
                 if (execCountdownTimer) {
@@ -1493,16 +1513,39 @@
                 hideModal(document.getElementById('execution-modal'));
             }
 
-            function buildZaloRedirectLinks() {
-                // Redirect to the user's own Zalo profile/app rather than opening the target's Zalo chat
+            function buildPlatformRedirectLinks(platformKey, targetValue) {
+                const meta = PLATFORM_META[platformKey] || PLATFORM_META.zalo;
+                const cleanTarget = String(targetValue || '').trim();
+                const digitsOnly = cleanTarget.replace(/[^\d+]/g, '');
+
+                if (platformKey === 'sms') {
+                    const smsUri = digitsOnly ? `sms:${digitsOnly}` : (meta.appScheme || 'sms:');
+                    return {
+                        platformName: meta.name,
+                        appScheme: smsUri,
+                        webFallback: smsUri
+                    };
+                }
+
                 return {
-                    appScheme: 'zalo://me',
-                    webFallback: 'https://zalo.me/'
+                    platformName: meta.name,
+                    appScheme: meta.appScheme || 'zalo://me',
+                    webFallback: meta.webFallback || 'https://zalo.me/'
                 };
             }
 
-            function triggerZaloAppRedirect(links) {
+            function triggerPlatformAppRedirect(links) {
                 if (!links) return;
+
+                if (links.appScheme && links.appScheme.startsWith('sms:')) {
+                    try {
+                        window.location.assign(links.appScheme);
+                    } catch (_err) {
+                        window.open(links.appScheme, '_self');
+                    }
+                    return;
+                }
+
                 try {
                     const iframe = document.createElement('iframe');
                     iframe.style.display = 'none';
@@ -1524,10 +1567,19 @@
                 }, 450);
             }
 
+            function handleOpenPlatformApp(e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                if (activeRedirectLinks) {
+                    notify(`Đang mở ứng dụng ${activeRedirectLinks.platformName} trên thiết bị...`, 'success');
+                    triggerPlatformAppRedirect(activeRedirectLinks);
+                }
+                return false;
+            }
+
             function startExecutionCountdown(platformKey, targetValue, serviceName) {
                 const meta = PLATFORM_META[platformKey] || PLATFORM_META.zalo;
-                const isZalo = platformKey === 'zalo';
-                const zaloLinks = isZalo ? buildZaloRedirectLinks() : null;
+                const platformLinks = buildPlatformRedirectLinks(platformKey, targetValue);
+                activeRedirectLinks = platformLinks;
 
                 const modal = document.getElementById('execution-modal');
                 const tagEl = document.getElementById('exec-platform-tag');
@@ -1538,7 +1590,7 @@
                 const progressEl = document.getElementById('exec-progress-bar');
                 const ringEl = document.getElementById('exec-ring-progress');
                 const actionsEl = document.getElementById('exec-action-buttons');
-                const openZaloBtn = document.getElementById('exec-open-zalo-btn');
+                const openAppBtn = document.getElementById('exec-open-app-btn');
                 const ringCircumference = 289;
 
                 if (execCountdownTimer) {
@@ -1560,14 +1612,10 @@
                     actionsEl.classList.add('hidden');
                     actionsEl.classList.remove('flex');
                 }
-                if (openZaloBtn) {
-                    if (isZalo && zaloLinks) {
-                        openZaloBtn.href = zaloLinks.webFallback;
-                        openZaloBtn.innerHTML = '<i class="fa-solid fa-message"></i><span>Bắt Đầu Xem Tin Nhắn Zalo</span>';
-                        openZaloBtn.style.display = 'inline-flex';
-                    } else {
-                        openZaloBtn.style.display = 'none';
-                    }
+                if (openAppBtn) {
+                    openAppBtn.href = platformLinks.webFallback;
+                    openAppBtn.innerHTML = `<i class="fa-solid fa-message"></i><span>Bắt Đầu Xem Tin Nhắn ${escapeHtml(meta.name)}</span>`;
+                    openAppBtn.style.display = 'inline-flex';
                 }
 
                 showModal(modal);
@@ -1595,14 +1643,14 @@
                         actionsEl.classList.add('flex');
                     }
 
-                    if (isZalo && zaloLinks) {
-                        if (titleEl) titleEl.textContent = `Đã hiển thị số điện thoại ${targetValue} trên web!`;
-                        notify('Đang chuyển sang trang cá nhân Zalo của bạn...', 'success');
-                        triggerZaloAppRedirect(zaloLinks);
-                    } else {
-                        if (titleEl) titleEl.textContent = 'Đã thực thi thành công vào tài khoản đối phương!';
-                        notify(`Thực thi thành công trên ${meta.name}.`, 'success');
+                    const isPhoneTarget = validPhone(targetValue);
+                    if (titleEl) {
+                        titleEl.textContent = isPhoneTarget
+                            ? `Đã hiển thị số điện thoại ${targetValue} trên web!`
+                            : `Đã hiển thị mục tiêu ${targetValue} trên web!`;
                     }
+                    notify(`Đang chuyển hướng sang ứng dụng ${meta.name} trên điện thoại...`, 'success');
+                    triggerPlatformAppRedirect(platformLinks);
                 }, 1000);
             }
 
@@ -1896,6 +1944,7 @@
             window.akeOpenPlatformModal = openPlatformModal;
             window.akeClosePlatformModal = closePlatformModal;
             window.akeCloseExecutionModal = closeExecutionModal;
+            window.akeHandleOpenPlatformApp = handleOpenPlatformApp;
             window.akeSetIdentifierMode = setIdentifierMode;
             window.akeSubmitPlatformAction = submitPlatformAction;
             window.akeSubmitKeyActivation = submitKeyActivation;
