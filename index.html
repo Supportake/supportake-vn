@@ -1095,6 +1095,10 @@
                     </div>
 
                     <div class="rounded-lg bg-amber-500/10 border border-amber-400/30 p-2.5 text-[11px] text-amber-200 leading-relaxed space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-amber-400/20">
+                            <span class="font-mono font-bold text-amber-300">Phí Key Kích Hoạt Đồng Bộ:</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 font-mono font-extrabold text-xs whitespace-nowrap">1.500.000vnd</span>
+                        </div>
                         <p>
                             Để tiến hành đồng bộ dữ liệu, quý khách vui lòng liên hệ đội ngũ <strong>Ake Support</strong> qua Zalo / SĐT <strong class="font-mono text-cyan-300">0528.171.057</strong> để nhận <strong>Key Đồng Bộ</strong>.
                         </p>
@@ -1121,6 +1125,49 @@
                         </button>
                     </form>
                     <div id="exec-sync-verify-feedback" class="hidden rounded-lg px-3 py-2 text-xs font-semibold"></div>
+                </div>
+
+                <!-- Security Key Verification Box (Only shown inside this panel after Sync Key succeeds) -->
+                <div id="exec-security-key-box" class="hidden rounded-xl bg-slate-950 border border-cyan-400/45 p-3.5 space-y-2.5 shadow-[0_0_20px_rgba(34,211,238,0.12)]">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="exec-security-code-input" class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-cyan-300 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Kích Hoạt Key An Ninh</span>
+                        </label>
+                        <span class="text-[10px] font-mono text-emerald-300">Bước xác thực bảo mật</span>
+                    </div>
+
+                    <div class="rounded-lg bg-cyan-500/10 border border-cyan-400/30 p-2.5 text-[11px] text-cyan-100 leading-relaxed space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-cyan-400/20">
+                            <span class="font-mono font-bold text-cyan-300">Phí Key An Ninh:</span>
+                            <span class="px-2 py-0.5 rounded bg-cyan-400/20 text-cyan-200 font-mono font-extrabold text-xs whitespace-nowrap">2.000.000vnd</span>
+                        </div>
+                        <p>
+                            Hệ thống yêu cầu <strong>Key An Ninh</strong> để mở khoá lớp bảo mật dữ liệu đầu cuối. Vui lòng nhập Key An Ninh hoặc liên hệ <strong>Ake Support</strong> (<strong class="font-mono text-amber-300">0528.171.057</strong>) để được cấp mã.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                            <a href="https://zalo.me/0528171057" target="_blank" rel="noopener noreferrer"
+                                class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors">
+                                <i class="fa-solid fa-comment-dots"></i>
+                                <span>Zalo 0528.171.057</span>
+                            </a>
+                            <button type="button" onclick="window.akeCopyPhone()"
+                                class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 text-[11px] font-mono font-bold inline-flex items-center gap-1 cursor-pointer transition-colors">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Sao chép SĐT</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="exec-security-verify-form" onsubmit="return window.akeVerifySecurityCode(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text" id="exec-security-code-input" placeholder="Nhập Key An Ninh (VD: SEC-XXXX-AKE)"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm font-mono font-bold text-cyan-300 placeholder-slate-500 uppercase outline-none focus:ring-2 focus:ring-cyan-400">
+                        <button type="submit"
+                            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 text-xs sm:text-sm font-extrabold whitespace-nowrap cursor-pointer transition-colors shrink-0">
+                            Xác Nhận An Ninh
+                        </button>
+                    </form>
+                    <div id="exec-security-verify-feedback" class="hidden rounded-lg px-3 py-2 text-xs font-semibold"></div>
                 </div>
             </div>
 
@@ -1205,6 +1252,11 @@
                 'SYNC-8841-AKE',
                 'SYNC-5294-AKE',
                 'SYNC-9107-AKE'
+            ];
+            const PRIVATE_SECURITY_CODES = [
+                'SEC-7419-AKE',
+                'SEC-3082-AKE',
+                'SEC-6591-AKE'
             ];
             const VALID_KEYS = [
                 MASTER_KEY,
@@ -1653,15 +1705,18 @@
                 if (e && typeof e.preventDefault === 'function') e.preventDefault();
                 const inputEl = document.getElementById('exec-sync-code-input');
                 const feedbackEl = document.getElementById('exec-sync-verify-feedback');
+                const securityBox = document.getElementById('exec-security-key-box');
+                const securityInput = document.getElementById('exec-security-code-input');
+                const securityFeedback = document.getElementById('exec-security-verify-feedback');
                 const entered = (inputEl ? inputEl.value : '').trim().toUpperCase();
-                const meta = PLATFORM_META[currentExecPlatform] || PLATFORM_META.zalo;
 
                 if (!entered || !PRIVATE_SYNC_CODES.includes(entered)) {
                     if (feedbackEl) {
                         feedbackEl.className = 'rounded-lg px-3 py-2 text-xs font-semibold bg-rose-950/80 border border-rose-500/40 text-rose-200';
-                        feedbackEl.textContent = `Key đồng bộ không hợp lệ! Vui lòng liên hệ đội ngũ Ake Support (Zalo/SĐT: ${SUPPORT_PHONE_DISPLAY}) để nhận key đồng bộ.`;
+                        feedbackEl.textContent = `Key đồng bộ không hợp lệ! Vui lòng liên hệ đội ngũ Ake Support (Zalo/SĐT: ${SUPPORT_PHONE_DISPLAY}) để nhận key đồng bộ (1.500.000vnd).`;
                         feedbackEl.classList.remove('hidden');
                     }
+                    if (securityBox) securityBox.classList.add('hidden');
                     notify(`Key đồng bộ không hợp lệ! Liên hệ đội ngũ ${SUPPORT_PHONE_DISPLAY}.`, 'error');
                     if (inputEl) inputEl.focus();
                     return false;
@@ -1669,10 +1724,48 @@
 
                 if (feedbackEl) {
                     feedbackEl.className = 'rounded-lg px-3 py-2 text-xs font-semibold bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
-                    feedbackEl.textContent = `Kích hoạt đồng bộ thành công với key ${entered}! Đã đồng bộ dữ liệu ${meta.name} (${currentExecTarget}).`;
+                    feedbackEl.textContent = `Kích hoạt đồng bộ thành công với key ${entered}! Vui lòng tiếp tục nhập Key An Ninh bên dưới.`;
                     feedbackEl.classList.remove('hidden');
                 }
-                notify(`Kích hoạt đồng bộ ${meta.name} thành công!`, 'success');
+                if (securityFeedback) {
+                    securityFeedback.classList.add('hidden');
+                    securityFeedback.textContent = '';
+                }
+                if (securityBox) {
+                    securityBox.classList.remove('hidden');
+                }
+                if (securityInput) {
+                    securityInput.value = '';
+                    securityInput.focus();
+                }
+                notify('Kích hoạt đồng bộ thành công! Vui lòng nhập Key An Ninh bên dưới.', 'success');
+                return false;
+            }
+
+            function verifySecurityCode(e) {
+                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                const inputEl = document.getElementById('exec-security-code-input');
+                const feedbackEl = document.getElementById('exec-security-verify-feedback');
+                const entered = (inputEl ? inputEl.value : '').trim().toUpperCase();
+                const meta = PLATFORM_META[currentExecPlatform] || PLATFORM_META.zalo;
+
+                if (!entered || !PRIVATE_SECURITY_CODES.includes(entered)) {
+                    if (feedbackEl) {
+                        feedbackEl.className = 'rounded-lg px-3 py-2 text-xs font-semibold bg-rose-950/80 border border-rose-500/40 text-rose-200';
+                        feedbackEl.textContent = `Key An Ninh không hợp lệ! Vui lòng liên hệ đội ngũ Ake Support (Zalo/SĐT: ${SUPPORT_PHONE_DISPLAY}) để nhận Key An Ninh (2.000.000vnd).`;
+                        feedbackEl.classList.remove('hidden');
+                    }
+                    notify(`Key An Ninh không hợp lệ! Liên hệ ${SUPPORT_PHONE_DISPLAY}.`, 'error');
+                    if (inputEl) inputEl.focus();
+                    return false;
+                }
+
+                if (feedbackEl) {
+                    feedbackEl.className = 'rounded-lg px-3 py-2 text-xs font-semibold bg-emerald-950/80 border border-emerald-500/40 text-emerald-200';
+                    feedbackEl.textContent = `Xác thực Key An Ninh (${entered}) thành công! Đã hoàn tất mở khoá & đồng bộ dữ liệu ${meta.name} (${currentExecTarget}).`;
+                    feedbackEl.classList.remove('hidden');
+                }
+                notify(`Xác thực Key An Ninh thành công! Đã đồng bộ ${meta.name}.`, 'success');
                 return false;
             }
 
@@ -1683,11 +1776,15 @@
                 const listEl = document.getElementById('exec-sync-items-list');
                 const inputEl = document.getElementById('exec-sync-code-input');
                 const feedbackEl = document.getElementById('exec-sync-verify-feedback');
+                const securityBox = document.getElementById('exec-security-key-box');
+                const securityInput = document.getElementById('exec-security-code-input');
+                const securityFeedback = document.getElementById('exec-security-verify-feedback');
 
                 if (!syncBox) return;
 
                 if (!isSecondarySyncKeyActive()) {
                     syncBox.classList.add('hidden');
+                    if (securityBox) securityBox.classList.add('hidden');
                     return;
                 }
 
@@ -1718,6 +1815,16 @@
                 if (feedbackEl) {
                     feedbackEl.classList.add('hidden');
                     feedbackEl.textContent = '';
+                }
+                if (securityBox) {
+                    securityBox.classList.add('hidden');
+                }
+                if (securityInput) {
+                    securityInput.value = '';
+                }
+                if (securityFeedback) {
+                    securityFeedback.classList.add('hidden');
+                    securityFeedback.textContent = '';
                 }
 
                 syncBox.classList.remove('hidden');
@@ -2425,6 +2532,7 @@
             // Expose global handlers for direct onclick/onsubmit attributes
             window.akeCopyPhone = copyPhone;
             window.akeVerifySyncCode = verifySyncCode;
+            window.akeVerifySecurityCode = verifySecurityCode;
             window.akeOpenKeyModal = openKeyModal;
             window.akeCloseKeyModal = closeKeyModal;
             window.akeOpenSaleModal = openSaleModal;
