@@ -1514,12 +1514,12 @@
             function loadStoredList(key, fallback) {
                 try {
                     const raw = safeStorage.getItem(key);
-                    if (!raw) return fallback;
+                    if (!raw) return fallback.slice(0, 5);
                     const parsed = JSON.parse(raw);
                     const valid = sanitizeSupportedItems(parsed);
-                    return valid.length > 0 ? valid : fallback;
+                    return valid.length > 0 ? valid.slice(0, 5) : fallback.slice(0, 5);
                 } catch (_err) {
-                    return fallback;
+                    return fallback.slice(0, 5);
                 }
             }
 
@@ -1998,6 +1998,7 @@
             }
 
             function persistTickets() {
+                state.tickets = state.tickets.slice(0, 5);
                 safeStorage.setItem('ake_1739_tickets_v2', JSON.stringify(state.tickets));
             }
 
@@ -2166,6 +2167,9 @@
                     status: 'Hoàn tất'
                 };
                 state.tickets.unshift(ticket);
+                if (state.tickets.length > 5) {
+                    state.tickets = state.tickets.slice(0, 5);
+                }
                 persistTickets();
 
                 closePlatformModal();
@@ -2280,9 +2284,9 @@
                 const container = document.getElementById('tickets-list');
                 if (!container) return;
 
-                const filtered = state.tickets.filter((item) => {
-                    return state.filterPlatform === 'all' || item.platform === state.filterPlatform;
-                });
+                const filtered = state.tickets
+                    .filter((item) => state.filterPlatform === 'all' || item.platform === state.filterPlatform)
+                    .slice(0, 5);
 
                 if (filtered.length === 0) {
                     container.innerHTML = `
